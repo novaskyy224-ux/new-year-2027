@@ -14,3 +14,9 @@
 .phpunit.result.cache
 .DS_Store
 Thumbs.db
+
+# Local database files
+/database/*.sqlite
+
+# Generated bootstrap cache
+/bootstrap/cache/*.php
