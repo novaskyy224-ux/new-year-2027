@@ -6,6 +6,88 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+html {
+    background: #080B1A;
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+.countdown-page {
+    min-height: 100vh;
+    min-height: 100svh;
+}
+
+.star-field {
+    position: absolute;
+    inset: 0;
+    opacity: 0.55;
+    background-image:
+        radial-gradient(circle at 12% 18%, #F8FAFC 0 1px, transparent 1.5px),
+        radial-gradient(circle at 72% 14%, #A78BFA 0 1px, transparent 1.5px),
+        radial-gradient(circle at 86% 62%, #38BDF8 0 1px, transparent 1.5px),
+        radial-gradient(circle at 28% 78%, #F472B6 0 1px, transparent 1.5px),
+        radial-gradient(circle at 58% 42%, #FACC15 0 1px, transparent 1.5px);
+    background-size: 260px 220px, 310px 280px, 240px 300px, 350px 260px, 420px 360px;
+}
+
+[data-countdown][data-state='approaching'] .countdown-card {
+    border-color: rgba(250, 204, 21, 0.55);
+    box-shadow: 0 0 32px rgba(250, 204, 21, 0.12);
+}
+
+[data-countdown][data-state='approaching'] [data-unit] {
+    color: #FACC15;
+    animation: countdown-pulse 1s ease-in-out infinite;
+}
+
+[data-sync-status][data-state='error'] {
+    color: #FCA5A5;
+}
+
+[data-sync-status][data-state='success'] {
+    color: #86EFAC;
+}
+
+[data-celebration-panel]:not([hidden]) {
+    animation: celebration-enter 700ms ease-out both;
+}
+
+.celebration-orb {
+    box-shadow: 0 0 48px rgba(250, 204, 21, 0.22);
+}
+
+@keyframes countdown-pulse {
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+@keyframes celebration-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-countdown][data-state='approaching'] [data-unit],
+    [data-celebration-panel]:not([hidden]) {
+        animation: none;
+    }
+}
+
+@media (max-height: 42rem) {
+    .countdown-page {
+        align-items: flex-start;
+    }
 }
